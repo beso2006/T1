@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التنشئة الاجتماعية للطفل - مغامرة تعليمية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #00C9B1;
+  --orange: #FF7043;
+  --purple: #9C6FDE;
+  --yellow: #FFD93D;
+  --pink: #FF6B9D;
+  --blue: #4FC3F7;
+  --green: #69D689;
+  --bg: #F0F9FF;
+  --white: #FFFFFF;
+  --dark: #2D3561;
+  --card-radius: 28px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.10);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== BACKGROUND CITY ===== */
+.city-bg {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(to top, #c8e6c9 0%, transparent 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+.city-bg::before {
+  content: '🏠 🏫 🌳 🏢 🌳 🏠 🏫 🌳 🏢 🌳 🏠';
+  position: absolute;
+  bottom: 10px; left: 0;
+  font-size: 2rem;
+  letter-spacing: 20px;
+  opacity: 0.3;
+  white-space: nowrap;
+  width: 200%;
+  animation: cityScroll 30s linear infinite;
+}
+@keyframes cityScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* ===== FLOATING BUBBLES ===== */
+.bubble {
+  position: fixed;
+  border-radius: 50%;
+  opacity: 0.12;
+  animation: floatBubble linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes floatBubble {
+  0%{transform:translateY(100vh) scale(0.5); opacity:0.12}
+  100%{transform:translateY(-20vh) scale(1); opacity:0}
+}
+
+/* ===== HEADER ===== */
+.hero {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+  background: linear-gradient(135deg, #00C9B1 0%, #4FC3F7 50%, #9C6FDE 100%);
+  border-radius: 0 0 50px 50px;
+  box-shadow: 0 8px 40px rgba(0,201,177,0.25);
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -20%;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%; right: 5%;
+  width: 150px; height: 150px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.hero-emoji {
+  font-size: 3.5rem;
+  display: block;
+  animation: bounce 2s ease-in-out infinite;
+  margin-bottom: 0.5rem;
+}
+@keyframes bounce {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+.hero h1 {
+  font-size: clamp(1.6rem, 5vw, 2.5rem);
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  margin-bottom: 0.3rem;
+}
+.hero h2 {
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 1rem;
+}
+.chapter-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.25);
+  color: white;
+  padding: 0.4rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,0.4);
+}
+
+/* ===== NAV TABS ===== */
+.nav-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.8rem 1rem;
+  background: rgba(240,249,255,0.95);
+  backdrop-filter: blur(20px);
+  overflow-x: auto;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  flex-shrink: 0;
+  padding: 0.6rem 1.1rem;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+.nav-tab:not(.active) { background: #e8f4f8; color: var(--dark); }
+.nav-tab.active { color: white; transform: scale(1.05); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.tab-content { display: none; animation: fadeIn 0.4s ease; }
+.tab-content.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ===== MAIN CONTAINER ===== */
+.container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 6rem; position: relative; z-index: 10; }
+
+/* ===== SECTION HEADER ===== */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.5rem;
+  background: white;
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+}
+.section-icon { font-size: 2.2rem; }
+.section-header h2 { font-size: 1.4rem; font-weight: 900; }
+
+/* ===== INFO CARDS ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.info-card {
+  background: white;
+  border-radius: var(--card-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  border-top: 5px solid var(--accent, var(--teal));
+  position: relative;
+  overflow: hidden;
+}
+.info-card::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 100px; height: 100px;
+  background: var(--accent, var(--teal));
+  opacity: 0.07;
+  border-radius: 50%;
+}
+.info-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 48px rgba(0,0,0,0.15); }
+.info-card:active { transform: scale(0.97); }
+.card-emoji { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 900;
+  margin-bottom: 0.6rem;
+  color: var(--accent, var(--teal));
+}
+.card-text { font-size: 0.92rem; line-height: 1.8; color: #444; }
+
+/* ===== SCIENTIST HIGHLIGHT ===== */
+.scientist-name {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--orange), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  font-size: 1.05em;
+}
+
+/* ===== THEORY BLOCK ===== */
+.theory-block {
+  background: white;
+  border-radius: var(--card-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  box-shadow: var(--shadow);
+  border-right: 6px solid var(--accent, var(--purple));
+}
+.theory-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.theory-content { font-size: 0.93rem; line-height: 1.9; color: #333; }
+.theory-content ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+.theory-content li { margin-bottom: 0.4rem; }
+
+/* ===== HIGHLIGHT BOX ===== */
+.highlight-box {
+  border-radius: 20px;
+  padding: 1.2rem 1.5rem;
+  margin: 1rem 0;
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+.highlight-box.teal { background: linear-gradient(135deg, #e0faf7, #b2f0ea); border-right: 5px solid var(--teal); }
+.highlight-box.orange { background: linear-gradient(135deg, #fff3e0, #ffe0b2); border-right: 5px solid var(--orange); }
+.highlight-box.purple { background: linear-gradient(135deg, #f3e5f5, #e1bee7); border-right: 5px solid var(--purple); }
+.highlight-box.blue { background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-right: 5px solid var(--blue); }
+.highlight-box.yellow { background: linear-gradient(135deg, #fffde7, #fff9c4); border-right: 5px solid var(--yellow); }
+.highlight-box.green { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-right: 5px solid var(--green); }
+.highlight-box.pink { background: linear-gradient(135deg, #fce4ec, #f8bbd9); border-right: 5px solid var(--pink); }
+
+.highlight-box strong { font-weight: 900; }
+
+/* ===== CHARACTERISTICS GRID ===== */
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.char-card {
+  background: white;
+  border-radius: 22px;
+  padding: 1.3rem;
+  box-shadow: var(--shadow);
+  border-bottom: 4px solid var(--accent, var(--teal));
+  transition: transform 0.25s ease;
+}
+.char-card:hover { transform: translateY(-4px); }
+.char-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--accent, var(--teal));
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+}
+.char-title { font-size: 1rem; font-weight: 800; margin-bottom: 0.5rem; }
+.char-text { font-size: 0.88rem; line-height: 1.7; color: #555; }
+
+/* ===== DEVELOPMENT STAGES ===== */
+.stage-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+  background: white;
+  border-radius: 22px;
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+}
+.stage-icon-wrap {
+  flex-shrink: 0;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--accent, var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+}
+.stage-info h4 { font-size: 1rem; font-weight: 900; margin-bottom: 0.4rem; color: var(--accent, var(--teal)); }
+.stage-info p { font-size: 0.88rem; line-height: 1.7; color: #444; }
+
+/* ===== QUIZ SECTION ===== */
+.quiz-intro {
+  text-align: center;
+  padding: 2rem;
+  background: white;
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+.quiz-intro .big-emoji { font-size: 3rem; display: block; margin-bottom: 0.8rem; }
+.quiz-intro h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 0.5rem; }
+.quiz-intro p { color: #666; font-size: 0.92rem; }
+
+.quiz-tabs {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.quiz-tab-btn {
+  flex: 1;
+  min-width: 130px;
+  padding: 0.8rem;
+  border-radius: 18px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+.quiz-tab-btn.active { border-color: white; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+
+.question-card {
+  background: white;
+  border-radius: var(--card-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+.q-number {
+  display: inline-block;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  color: white;
+  text-align: center;
+  line-height: 34px;
+  font-weight: 900;
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+}
+.q-text { font-size: 1rem; font-weight: 700; line-height: 1.7; margin-bottom: 1rem; }
+
+/* True/False */
+.tf-options { display: flex; gap: 0.8rem; }
+.tf-btn {
+  flex: 1;
+  padding: 0.9rem;
+  border-radius: 18px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+.tf-btn.true-btn { background: #e8faf0; color: #2e7d32; border-color: #a5d6a7; }
+.tf-btn.false-btn { background: #fdecea; color: #c62828; border-color: #ef9a9a; }
+.tf-btn:hover { transform: scale(1.05); }
+.tf-btn.selected-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+.tf-btn.selected-wrong { background: #c62828; color: white; border-color: #c62828; }
+
+/* Answer reveal */
+.answer-cloud {
+  margin-top: 1rem;
+  background: linear-gradient(135deg, #fff9c4, #fff3e0);
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+  display: none;
+  animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  border-right: 5px solid var(--yellow);
+}
+.answer-cloud.visible { display: block; }
+@keyframes popIn {
+  0%{transform:scale(0.5) rotate(-3deg);opacity:0}
+  100%{transform:scale(1) rotate(0deg);opacity:1}
+}
+.answer-label { font-size: 0.8rem; font-weight: 700; color: #F57F17; margin-bottom: 0.4rem; }
+.answer-text { font-size: 0.93rem; line-height: 1.7; font-weight: 600; }
+
+.reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: all 0.3s;
+  background: var(--yellow);
+  color: var(--dark);
+}
+.reveal-btn:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(255,217,61,0.5); }
+
+/* MCQ Options */
+.mcq-options { display: grid; gap: 0.6rem; margin-bottom: 0.8rem; }
+.mcq-opt {
+  padding: 0.8rem 1rem;
+  border-radius: 16px;
+  border: 3px solid #e0e0e0;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: #f9f9f9;
+  text-align: right;
+  transition: all 0.25s;
+}
+.mcq-opt:hover { border-color: var(--teal); background: #e0faf7; transform: translateX(-4px); }
+.mcq-opt.correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+.mcq-opt.wrong { background: #c62828; color: white; border-color: #c62828; }
+.mcq-opt.reveal { background: #e8f5e9; border-color: #a5d6a7; }
+
+/* Flip Cards */
+.flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+.flip-card {
+  height: 220px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flip-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%; height: 100%;
+  border-radius: var(--card-radius);
+  backface-visibility: hidden;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.flip-front {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+.flip-back {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  color: white;
+  transform: rotateY(180deg);
+}
+.flip-front h4 { font-size: 1.05rem; font-weight: 900; margin-bottom: 0.6rem; }
+.flip-front p { font-size: 0.85rem; opacity: 0.85; }
+.flip-back p { font-size: 0.88rem; line-height: 1.7; font-weight: 600; }
+.flip-hint { font-size: 0.78rem; opacity: 0.7; margin-top: 0.8rem; }
+
+/* ===== SCORE TRACKER ===== */
+.score-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: white;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 200;
+}
+.score-display {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.score-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.score-emoji { font-size: 1.2rem; }
+.score-num { font-size: 1.1rem; font-weight: 900; }
+.reset-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 15px;
+  border: none;
+  background: #fdecea;
+  color: #c62828;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+/* ===== CELEBRATION ===== */
+.celebration {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 30px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  z-index: 500;
+  display: none;
+  animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  max-width: 300px;
+  width: 90%;
+}
+.celebration.show { display: block; }
+.celebration .big { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+.celebration h3 { font-size: 1.2rem; font-weight: 900; margin-bottom: 0.5rem; }
+.celebration p { color: #666; font-size: 0.9rem; margin-bottom: 1rem; }
+.celebration-close {
+  padding: 0.6rem 2rem;
+  border-radius: 20px;
+  border: none;
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  color: white;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 400;
+  display: none;
+}
+.overlay.show { display: block; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .char-grid { grid-template-columns: 1fr; }
+  .flip-grid { grid-template-columns: 1fr; }
+  .stage-row { flex-direction: column; align-items: flex-start; }
+  .stage-icon-wrap { width: 48px; height: 48px; font-size: 1.4rem; }
+  .hero { border-radius: 0 0 30px 30px; }
+}
+
+/* ===== MISC ===== */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-inline-end: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+.divider {
+  height: 3px;
+  border-radius: 3px;
+  margin: 1.5rem 0;
+  background: linear-gradient(to right, var(--teal), var(--blue), var(--purple));
+  opacity: 0.3;
+}
+.full-card {
+  background: white;
+  border-radius: var(--card-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+.full-card h3 { font-size: 1.1rem; font-weight: 900; margin-bottom: 0.8rem; }
+.full-card p, .full-card li { font-size: 0.92rem; line-height: 1.85; color: #333; }
+.full-card ul { margin-right: 1.2rem; }
+.full-card li { margin-bottom: 0.4rem; }
+
+.emoji-row { font-size: 1.8rem; letter-spacing: 8px; margin-bottom: 0.8rem; }
+</style>
+</head>
+<body>
+
+<!-- Floating Bubbles -->
+<div class="bubble" style="width:80px;height:80px;background:var(--teal);left:10%;animation-duration:12s;animation-delay:0s"></div>
+<div class="bubble" style="width:50px;height:50px;background:var(--orange);left:30%;animation-duration:15s;animation-delay:3s"></div>
+<div class="bubble" style="width:65px;height:65px;background:var(--purple);left:60%;animation-duration:10s;animation-delay:6s"></div>
+<div class="bubble" style="width:40px;height:40px;background:var(--pink);left:80%;animation-duration:18s;animation-delay:1s"></div>
+<div class="bubble" style="width:90px;height:90px;background:var(--yellow);left:45%;animation-duration:14s;animation-delay:9s"></div>
+
+<!-- City Background -->
+<div class="city-bg"></div>
+
+<!-- Hero Header -->
+<header class="hero">
+  <span class="hero-emoji">🏙️</span>
+  <h1>التنشئة الاجتماعية للطفل</h1>
+  <h2>مغامرة تعليمية تفاعلية شاملة</h2>
+  <div class="chapter-badge">📖 الفصل الأول · رحلة إلى مدينة المعرفة</div>
+</header>
+
+<!-- Navigation Tabs -->
+<nav class="nav-tabs" id="mainNav">
+  <button class="nav-tab active" style="background:var(--teal);color:white" onclick="switchTab('tab-def',this)">🌱 المفهوم</button>
+  <button class="nav-tab" onclick="switchTab('tab-char',this)">✨ الخصائص</button>
+  <button class="nav-tab" onclick="switchTab('tab-theories',this)">🔬 النظريات</button>
+  <button class="nav-tab" onclick="switchTab('tab-dev',this)">📈 مقومات النمو</button>
+  <button class="nav-tab" onclick="switchTab('tab-tf',this)">✅ صح/خطأ</button>
+  <button class="nav-tab" onclick="switchTab('tab-mcq',this)">🎯 اختياري</button>
+  <button class="nav-tab" onclick="switchTab('tab-essay',this)">📝 مقالي</button>
+</nav>
+
+<div class="container">
+
+<!-- ===================== TAB 1: DEFINITION ===================== -->
+<div id="tab-def" class="tab-content active">
+  
+  <div class="section-header">
+    <span class="section-icon">🌍</span>
+    <h2>مفهوم التنشئة الاجتماعية</h2>
+  </div>
+
+  <div class="full-card">
+    <div class="emoji-row">👨‍👩‍👧‍👦 🏫 🌳 🤝</div>
+    <h3>لماذا التنشئة الاجتماعية مهمة؟</h3>
+    <p>في عالم تتسارع فيه وتيرة العولمة وتمتزج الحضارات وتتسابق الثقافات، تبقى <strong>قضية بناء الإنسان</strong> هي القضية المحورية الكبرى التي يجب أن تركز عليها الدول. فالطفل الذي نُربيه اليوم هو من سيصنع المستقبل ويحدد الإطار الذي يشكل هوية الأمة بأسرها.</p>
+    <div class="highlight-box teal" style="margin-top:1rem">
+      <strong>🌟 فكرة جوهرية:</strong> التنشئة الاجتماعية لم تعد مجرد إكساب الطفل اللغة وقواعد السلوك وإشباع الحاجات البيولوجية والاجتماعية كما كانت بالأمس — بل أصبحت <strong>عملية تكوين شخصية الإنسان الثقافية</strong> من جيل إلى آخر.
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:1rem">
+    <span class="section-icon">📚</span>
+    <h2>تعريفات التنشئة الاجتماعية</h2>
+  </div>
+
+  <div class="cards-grid">
+    <div class="info-card" style="--accent:var(--teal)">
+      <span class="card-emoji">🏠</span>
+      <div class="card-title">التعريف الشامل</div>
+      <div class="card-text">التنشئة الاجتماعية تشمل <strong>كل الأساليب</strong> التي يتلقاها الفرد من الأسرة خاصةً الوالدين والمحيطين به من أجل بناء شخصية نامية متوافقة جسمياً ونفسياً واجتماعياً في مواقف الرضاعة، الفطام، التدريب على الإخراج، الغذاء، اللعب، التعاون، التنافس، والصراع مع الآخرين في كافة مواقف الحياة.</div>
+    </div>
+
+    <div class="info-card" style="--accent:var(--orange)">
+      <span class="card-emoji">👨‍🎓</span>
+      <div class="card-title">تعريف <span class="scientist-name">محمود أبو النيل</span></div>
+      <div class="card-text">وصف الأساليب التي يتلقاها الفرد في تلك المواقف والتي تختلف من جماعة أو ثقافة إلى أخرى في: الحب والرعاية، العطف، الدفء، الحماية الزائدة، التدليل، الإهمال، القسوة، التذبذب، التفرقة في المعاملة. وبهذه الأساليب يمكن تعزيز أو كف استجابات سلوكية بعينها.</div>
+    </div>
+
+    <div class="info-card" style="--accent:var(--purple)">
+      <span class="card-emoji">📖</span>
+      <div class="card-title">تعريف <span class="scientist-name">سعد جلال</span></div>
+      <div class="card-text">التنشئة الاجتماعية هي: <strong>"تشكيل الفرد عن طريق ثقافته حتى يتمكن من الحياة في هذه الثقافة"</strong> — مما يبرز الدور الجوهري للثقافة في تشكيل الإنسان وإعداده للانتماء إلى مجتمعه.</div>
+    </div>
+
+    <div class="info-card" style="--accent:var(--blue)">
+      <span class="card-emoji">🔄</span>
+      <div class="card-title">التعريف الوظيفي</div>
+      <div class="card-text">التنشئة الاجتماعية هي <strong>عملية تشكيل السلوك الإنساني</strong> بتكوين المعايير والقيم والمهارات والاتجاهات للأفراد كي تتطابق وتتسق مع دورهم الاجتماعي حتى يسلك كل فرد حسب جنسه (ذكر/أنثى) ودوره المتوقع في المجتمع الذي يعيش فيه حاضراً ومستقبلاً.</div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-icon">🧩</span>
+    <h2>مؤسسات التنشئة الاجتماعية</h2>
+  </div>
+
+  <div class="full-card">
+    <p>تُعدّ التنشئة الاجتماعية عملية تكوين شخصية الإنسان الثقافية من جيل إلى آخر، وتشترك فيها مؤسسات متعددة بترتيب تأثيرها:</p>
+    <div class="highlight-box purple" style="margin-top:1rem">
+      <strong>الترتيب حسب الأهمية:</strong>
+      <ul style="margin-top:0.6rem;margin-right:1.2rem">
+        <li>🥇 <strong>الأسرة</strong> (أب وأم وأطفال) — الأهم والأكثر تأثيراً</li>
+        <li>🥈 <strong>جماعة اللعب</strong> — الأصدقاء ورفاق الطفولة</li>
+        <li>🥉 <strong>المؤسسات التعليمية</strong> — الروضة، المدرسة</li>
+        <li>🏅 <strong>وسائل الإعلام المختلفة</strong> — التلفزيون، الإنترنت، الراديو</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-icon">🌟</span>
+    <h2>أبرز ما يميز التنشئة الاجتماعية</h2>
+  </div>
+
+  <div class="full-card">
+    <div class="highlight-box blue">
+      <strong>🔹 ليست تعلماً اجتماعياً فحسب</strong> — بل هي أيضاً عملية نمو تحوّل الفرد من طفل اعتمادي متمركز حول ذاته إلى كبار ناضجين يدركون إيثار الذات ومعنى المسؤولية الاجتماعية والتبعية الاجتماعية، يضبطون انفعالاتهم ويشبعون حاجاتهم بما يتفق وقيم المجتمع.
+    </div>
+    <div class="highlight-box orange" style="margin-top:0.8rem">
+      <strong>🔹 تعريف بارسونز (Parsons)</strong> — التنشئة الاجتماعية عملية تعتمد على <strong>التلقين والمحاكاة والتوحد</strong> مع الأنماط العقلية والعاطفية والأخلاقية لدى الطفل والراشد، هادفةً إلى إدماج عناصر الثقافة في نمط الشخصية، تبدأ من الميلاد داخل الأسرة وتستمر وتتسع باتساق التفاعل كلما كبر المرء، وتتأثر بجماعات الرفاق ونوع المهنة والتخصص.
+    </div>
+  </div>
+
+  <div class="full-card">
+    <h3>🎯 خلاصة مفاهيم التنشئة الاجتماعية</h3>
+    <div class="highlight-box green">
+      <ul>
+        <li>✅ التنشئة أسلوب للتوافق مع الجماعة — يتعلم الطفل دوره في الجماعات التي ينتسب إليها</li>
+        <li>✅ التنشئة عملية حرجة للفرد وللمجتمع — فإذا تمت وفق أسس سليمة كان الفرد صالحاً لنفسه وللمجتمع</li>
+        <li>✅ التنشئة تساعد على المحافظة على القيم والتقاليد</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 2: CHARACTERISTICS ===================== -->
+<div id="tab-char" class="tab-content">
+  
+  <div class="section-header">
+    <span class="section-icon">✨</span>
+    <h2>خصائص التنشئة الاجتماعية الخمس</h2>
+  </div>
+
+  <div class="char-grid">
+    <div class="char-card" style="--accent:var(--teal)">
+      <div class="char-num" style="background:var(--teal)">١</div>
+      <div class="char-title">🎓 إنها عملية تعلُّم اجتماعي</div>
+      <div class="char-text">يتعلم الفرد من خلالها العادات والقيم ودور المجتمع في حياته. يتعلم الطفل كيفية إشباع حاجاته البيولوجية بما يتماشى مع ثقافة المجتمع، ويتعلم معايير السلوك الخلقي المتفق عليها، وكذلك يتعلم المهارات الضرورية للحياة في المجتمع. وتقوم كل جماعة اجتماعية بدورها في تعليم المهارات المراد تعليمها للأطفال.</div>
+    </div>
+
+    <div class="char-card" style="--accent:var(--orange)">
+      <div class="char-num" style="background:var(--orange)">٢</div>
+      <div class="char-title">🌱 إنها عملية نمو</div>
+      <div class="char-text">التنشئة الاجتماعية عملية نامية تتأثر بالبيئة وتتكيف مع متطلبات العصر وحاجات التقدم. التنشئة الحالية تختلف عن تنشئة الأجيال السابقة — فلو قارنا تربية الطفل في هذه الأيام بترتيبه في السابق لوجدنا اختلافاً واضحاً، ويظهر ذلك جلياً في تربية البنت قديماً وحديثاً.</div>
+    </div>
+
+    <div class="char-card" style="--accent:var(--purple)">
+      <div class="char-num" style="background:var(--purple)">٣</div>
+      <div class="char-title">♾️ إنها عملية مستمرة</div>
+      <div class="char-text">التنشئة عملية مستمرة تبدأ من بداية الطفولة وتستمر عبر مراحل النمو المختلفة. فكل مرحلة تتطلب ما يناسبها: في الطفولة المبكرة يُركَّز على تعليم اللغة والتدريب على النطق والكلام، ثم يبدأ تعليم بعض العادات والتقاليد ومنها عادات الطعام والمهارات اليومية وغيرها.</div>
+    </div>
+
+    <div class="char-card" style="--accent:var(--blue)">
+      <div class="char-num" style="background:var(--blue)">٤</div>
+      <div class="char-title">📚 إنها عملية تربوية</div>
+      <div class="char-text">التنشئة عملية تعلم وتعليم، يتعلم الطفل من خلالها قيماً سلوكية واتجاهات إيجابية وفقاً لأسس تربوية سليمة. وتتم بواسطة جميع مؤسسات المجتمع — بدءاً من الأسرة وانتهاءً بالمجتمع الكبير بكافة مؤسساته الأخرى. وهي تعطي الفرد القدرة على: ضبط السلوك، الحكم من معايير المجتمع، القيام بالدور الاجتماعي المحدد، التحكم بالانفعالات.</div>
+    </div>
+
+    <div class="char-card" style="--accent:var(--pink)">
+      <div class="char-num" style="background:var(--pink)">٥</div>
+      <div class="char-title">💫 إنها عملية ديناميكية</div>
+      <div class="char-text">أثناء عملية التنشئة الاجتماعية يقوم الفرد بالتفاعل مع أعضاء الجماعة فيتأثر بهم ويؤثر فيهم — أي أنه يأخذ ويعطي. وعن هذا الأخذ والعطاء يتعلم الأدوار ويتعلم المعايير والقيم الاجتماعية فتتشكل بذلك شخصيته.</div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-icon">⚖️</span>
+    <h2>أبعاد الخاصية التربوية</h2>
+  </div>
+
+  <div class="cards-grid">
+    <div class="info-card" style="--accent:var(--teal)">
+      <span class="card-emoji">🎮</span>
+      <div class="card-title">أ. ضبط السلوك</div>
+      <div class="card-text">التنشئة تعطي الفرد القدرة على ضبط سلوكه، لكن ضبط السلوك هذا يتبع عوامل عديدة في الأسرة كثقافة الوالدين والاتجاهات نحو الطفل. لما كانت الثقافة والاتجاهات مختلفة من أسرة لأخرى، نجد الاختلاف في السلوك بين فرد وآخر.</div>
+    </div>
+
+    <div class="info-card" style="--accent:var(--orange)">
+      <span class="card-emoji">⚖️</span>
+      <div class="card-title">ب. الحكم من المعايير</div>
+      <div class="card-text">التنشئة تعطي الفرد القدرة على الحكم على السلوك من معايير مختلفة تنطلق من المجتمع. وإذا مارس سلوكاً ينافي هذه المعايير، فالسارق مثلاً يعرف أن السرقة مرفوضة من المجتمع وتنافي القيم الأخلاقية فيه.</div>
+    </div>
+
+    <div class="info-card" style="--accent:var(--purple)">
+      <span class="card-emoji">🎭</span>
+      <div class="card-title">ج. القيام بالدور الاجتماعي</div>
+      <div class="card-text">التنشئة تعطي الفرد القدرة على القيام بالدور الاجتماعي المحدد له. والدور هو السلوك الذي يُحدد للفرد وفق أسس اجتماعية تنبثق من قيم المجتمع وأهدافه، ويختلف هذا الدور وفق مراحل النمو: كطفل، ثم طالب، ثم موظف.</div>
+    </div>
+
+    <div class="info-card" style="--accent:var(--blue)">
+      <span class="card-emoji">😌</span>
+      <div class="card-title">د. التحكم بالانفعالات</div>
+      <div class="card-text">التنشئة تعطي الفرد القدرة على التحكم بالانفعالات وضبطها من خلال احترام الوالدين والكبار ومقابلة انفعالاتهم بالرضا والاحترام، ومحاولة إخفاء وضبط التسرع والابتعاد عن الغضب. قال النبي ﷺ: "ليس الشجاع بالصُرَعة، ولكن الشجاع من يملك نفسه عند الغضب".</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 3: THEORIES ===================== -->
+<div id="tab-theories" class="tab-content">
+  
+  <div class="section-header">
+    <span class="section-icon">🔬</span>
+    <h2>نظريات التنشئة الاجتماعية</h2>
+  </div>
+
+  <div class="full-card">
+    <p>يرى <span class="scientist-name">Field</span> وجود نموذجين يمكن استخلاصهما من النظريات المتعددة في مجال التنشئة الاجتماعية:</p>
+    <div class="highlight-box teal" style="margin-top:0.8rem">
+      <strong>النموذج الأول (التدخل السلبي)</strong>: التنشئة كجهاز استدخال لمعايير وقيم المجتمع — الفرد يبدو <em>مستسلماً Passive</em> غير قادر على إدراك الفوضى أو التفاوت الموجود في المجتمع.
+    </div>
+    <div class="highlight-box orange" style="margin-top:0.6rem">
+      <strong>النموذج الثاني (الانقياد الطوعي)</strong>: التنشئة ليست كجهاز قهري بل طوعي الانقياد (Conformity) — الفرد يبدو فعالاً مشغولاً ببناء الواقع المحيط به في ضوء نموه.
+    </div>
+    <div class="highlight-box purple" style="margin-top:0.6rem">
+      <strong>الحل؟</strong> لا يفيد كلا النموذجين في تفسير التنشئة وحده — بل من المفيد استعراض النظريات التي تفسر عملية التنشئة الاجتماعية بصورة متكاملة.
+    </div>
+  </div>
+
+  <div class="theory-block" style="--accent:var(--blue)">
+    <div class="theory-title">🧠 ١. نظرية التحليل النفسي</div>
+    <div class="theory-content">
+      <p>يستعرض <span class="scientist-name">Lindgren Watson</span> نظرية التحليل النفسي والفرويديون الجدد <span class="scientist-name">Neo-Freudians</span> لتفسير التنشئة. تفترض نظرية التحليل النفسي أن داخل الفرد يتكون من ثلاثة منظمات:</p>
+      <ul style="margin-top:0.6rem">
+        <li>🔴 <strong>الهو (Id)</strong>: مصدر الغرائز والمحتوى اللاشعوري، يسعى دائماً لتحقيق مبدأ اللذة</li>
+        <li>🟡 <strong>الأنا (Ego)</strong>: تظهر عندما يتعلم الفرد كيف يمكن تحقيق رغبات "الهو" في نطاق الظروف التي يفرضها المجتمع والبيئة. لا يستطيع الأنا كبح كل الحفزات الغريزية الخطرة المنافية للقيم والتقاليد</li>
+        <li>🟢 <strong>الأنا الأعلى / الضمير (Super-Ego)</strong>: تشتق منها الأنا الأعلى بمرور الوقت مع تعليمات وتوجيهات هؤلاء الكبار. تصبح الأنا الأعلى بمثابة المراقب للسلوك "للأنا"، وتُطلق على الأنا الأعلى مصطلح الضمير</li>
+      </ul>
+      <div class="highlight-box blue" style="margin-top:0.8rem">
+        <strong>الصيغة الفرويدية:</strong> ترى <span class="scientist-name">Freduians</span> أن التنشئة قائمة على التفاعل، وتضفي مدرسة التحليل النفسي أهمية على الأم لدورها في مواقف التغذية والتدريب على الإخراج. كانت تُركّز على دور الأم والأب وتُعلن عن توحد <span class="scientist-name">Identification</span> الطفل خلال مراحل نفسجنسية <span class="scientist-name">Psychosexual</span> مع أحد الوالدين ومن ثم يستدمج خصائص الوالد المتوحد معه.
+      </div>
+    </div>
+  </div>
+
+  <div class="theory-block" style="--accent:var(--orange)">
+    <div class="theory-title">📚 ٢. نظريات التعلم الاجتماعي المبني على فكرة التدعيم</div>
+    <div class="theory-content">
+      <p>تنطوي هذه النظريات على ثلاث توجهات:</p>
+      
+      <div class="highlight-box orange" style="margin-top:0.8rem">
+        <strong>التوجه الأول — مِلر ودولارد (<span class="scientist-name">Miler and Dollard</span>) وسيرز وماكوبي (<span class="scientist-name">Sears and Mecoby</span>):</strong> يتبنون فكرة "المثير أو المنبه والاستجابة"، ويهتمون بالدوافع والجزاءات كشروط لحدوث التعلم. الطفل يحصل على انتباه والديه أو اهتمامهما عندما يقوم بأفعال أو تصرفات يفضلها الوالدان أو أحدهما. ومع تكرار الطفل إتيان هذه التصرفات تصبح جزءاً منه فيما بعد.
+      </div>
+
+      <div class="highlight-box teal" style="margin-top:0.6rem">
+        <strong>التوجه الثاني — سكينر (<span class="scientist-name">Skinner</span>):</strong> يُفسر السلوك الاجتماعي في ضوء قوانين التدعيم وأسلوب الثواب والعقاب. الطفل ينمي شخصيته محددةً نتيجة أنماط مستقلة للثواب والعقاب يطبقها الوالدان معه. الطفل يميل إلى تكرار السلوك الذي حصل على الإثابة <strong>Rewarded</strong> ولا يكرر السلوك غير المثاب <strong>Nornrewarded</strong>.
+      </div>
+
+      <div class="highlight-box purple" style="margin-top:0.6rem">
+        <strong>التوجه الثالث — باندورا وولتر وبارك (<span class="scientist-name">Bandura Walter, Park</span>):</strong> يتبنون فكرة تقليد نموذج <strong>Model</strong> باعتباره نمطاً متعلماً للسلوك الاجتماعي. الأطفال يقلدون ويحاكون الأب والأم أو الوالد من نفس الجنس، ويجدون دعماً ذاتياً كلما اقتربوا من النموذج. وقد يتعلم الطفل أنماطاً سلوكية لم يعلمها له الراشدون، لأن الطفل يعمل بما يشاهده ويراه من تصرفات وسلوك.
+      </div>
+    </div>
+  </div>
+
+  <div class="theory-block" style="--accent:var(--purple)">
+    <div class="theory-title">🎭 ٣. نظرية الدور الاجتماعي</div>
+    <div class="theory-content">
+      <p>تتخذ هذه النظرية مفهومي المكانة الاجتماعية <span class="scientist-name">Social Status</span> والدور الاجتماعي <span class="scientist-name">Social Role</span>. يجب أن يعرف الفرد الأدوار الاجتماعية للآخرين ولنفسه حتى يعرف كيف يسلك وماذا يتوقع من غيره وما مشاعر هذا الغير.</p>
+      <div class="highlight-box purple" style="margin-top:0.8rem">
+        <strong>المكانة الاجتماعية</strong>: وضع الفرد في بناء اجتماعي وترتيب به واجبات والتزامات تقابلها حقوق وامتيازات مع ارتباط كل مكانة بنمط من السلوك — وهو الدور الاجتماعي الذي يتضمن إلى جوانب السلوك المتوقع ومعرفته مشاعر وقيماً تحددهما الثقافة.
+      </div>
+      <div class="highlight-box blue" style="margin-top:0.6rem">
+        <strong>التعلق العاطفي (Attachment)</strong>: يكتسب الطفل الأدوار الاجتماعية عن طريق التفاعل الاجتماعي مع الآباء والراشدين الذين لهم مكانة في نفسه. لا بد من الارتباط العاطفي أو رابطة التعلق لأنه إذا كان الطفل أن يتفاعل بنجاح مع غيره في مجتمعه فعليه أن يعرف ما هو السلوك المتوقع منه والمصاحب للمكانات الاجتماعية المختلفة.
+      </div>
+    </div>
+  </div>
+
+  <div class="full-card">
+    <h3>🔑 الخلاصة النظرية</h3>
+    <div class="highlight-box green">
+      <p>بعد استعراض كل هذه الآراء والنظريات، نلاحظ أن كلاً منها لا يستطيع وحده تفسير وتحليل عملية التنشئة الاجتماعية التي تتم للأطفال. يجب أن يُؤخذ في الاعتبار كل هذه النظريات معاً في شكل متكامل حتى نستطيع فهم عملية التنشئة الاجتماعية بصورة شاملة ودقيقة.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 4: DEVELOPMENT ===================== -->
+<div id="tab-dev" class="tab-content">
+  
+  <div class="section-header">
+    <span class="section-icon">📈</span>
+    <h2>المقومات التي يمتلكها الطفل (٣-٦ سنوات)</h2>
+  </div>
+
+  <div class="full-card">
+    <div class="emoji-row">👶 🧠 💪 😊 🗣️ 👥 🖐️</div>
+    <p>تُعدّ مرحلة الطفولة الباكرة الفترة التكوينية الحاسمة من حياة الفرد، ذلك لأنها الفترة التي يتم فيها وضع البذور الأولى للشخصية التي تتبلور ملامحها في مستقبل حياة الطفل. وهي الفترة التي يكون فيها الطفل فكرةً واضحة وسليمة عن نفسه ومفهوماً محدداً لذاته الجسيمة والنفسية والاجتماعية. وخلال هذه الفترة يتشكّل ما يسمى ببنك المعلومات بحيث يستطيع تطويره في المستقبل.</p>
+    <div class="highlight-box yellow" style="margin-top:1rem">
+      <strong>🌟 حقيقة علمية (<span class="scientist-name">Bloom</span>):</strong> الطفولة الممتدة من الميلاد وحتى سن ٨ سنوات تشكل <strong>٨٠٪</strong> من مستوى النمو العقلي العام للفرد! وتكون المراحل المبكرة هي مراحل تتفاعل فيها العوامل الوراثية مع العوامل البيئية لتترك آثارها على الدماغ وعمل الدماغ.
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:1.5rem">
+    <span class="section-icon">🧠</span>
+    <h2>١. النمو العقلي والمعرفي</h2>
+  </div>
+
+  <div class="full-card">
+    <p>أشارت البحوث والدراسات إلى أهمية السنوات الأولى في حياة الإنسان وفي نمو قدراته وإمكاناته المختلفة. فقد قسّم <span class="scientist-name">بياجيه</span> مراحل النمو إلى أربع مراحل رئيسية كبرى:</p>
+    
+    <div class="stage-row" style="--accent:var(--teal)">
+      <div class="stage-icon-wrap" style="background:var(--teal)">🍼</div>
+      <div class="stage-info">
+        <h4>المرحلة الحسحركية</h4>
+        <p>تنقسم إلى ست مراحل داخلية وتمتد من الميلاد إلى سنتين تقريباً</p>
+      </div>
+    </div>
+
+    <div class="stage-row">
+      <div class="stage-icon-wrap" style="background:var(--orange)">🧒</div>
+      <div class="stage-info">
+        <h4>مرحلة ما قبل العمليات ⭐ الأهم في سياقنا</h4>
+        <p>تمتد من سن ٢-٧ سنوات وتنقسم إلى مرحلتين: من ٢-٤ سنوات ثم من ٤-٧ سنوات. في نهاية هذه المرحلة يستطيع الطفل أن يُمثّل الأشياء عقلياً ويتخيل النتائج الصحيحة، لكنه يحتاج توجيه الطفل حيث يقوم بتكرار تفسيرات متتابعة غير مترابطة للسبب الكائن وراء الحدث.</p>
+      </div>
+    </div>
+
+    <div class="stage-row">
+      <div class="stage-icon-wrap" style="background:var(--purple)">🧑</div>
+      <div class="stage-info">
+        <h4>مرحلة العمليات المحسوبة</h4>
+        <p>تمتد من السابعة إلى حوالي ١١ أو ١٢ سنة</p>
+      </div>
+    </div>
+
+    <div class="stage-row">
+      <div class="stage-icon-wrap" style="background:var(--blue)">👤</div>
+      <div class="stage-info">
+        <h4>مرحلة العمليات الشكلية</h4>
+        <p>تمتد من ١١ إلى ما بعدها</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="full-card">
+    <h3>🔑 نتائج أبحاث الدماغ المهمة للتنشئة</h3>
+    <div class="char-grid" style="margin-top:0.8rem">
+      <div class="char-card" style="--accent:var(--teal)">
+        <div class="char-num" style="background:var(--teal)">١</div>
+        <div class="char-title">استخدم أو افقد (Use It or Lose It)</div>
+        <div class="char-text">أي خلية من خلايا الدماغ إذا لم تتوفر لها فرص العمل والاستعمال فأنها تموت. وإنما يحل محلها فروع (أغصان Dendrites) لخلايا أخرى مجاورة.</div>
+      </div>
+      <div class="char-card" style="--accent:var(--orange)">
+        <div class="char-num" style="background:var(--orange)">٢</div>
+        <div class="char-title">نوافذ الفرص (Windows Opportunities)</div>
+        <div class="char-text">هناك فترات حساسة في النمو لتعليم مهارات معينة، والطفولة المبكرة وحتى سن ٨ سنوات هي أهم هذه الفترات الحساسة للتعليم والنمو.</div>
+      </div>
+      <div class="char-card" style="--accent:var(--purple)">
+        <div class="char-num" style="background:var(--purple)">٣</div>
+        <div class="char-title">التعلم الكفء يزيد الأغصان</div>
+        <div class="char-text">التعلم الكفيء يحدث كلما زاد كثافة الأغصان المرتبطة بالخلايا، والتي تكون شبكات الاتصال بين الخلايا والأغصان (Neurons) من خصائصها النمو السريع المكثف في مرحلة الطفولة المبكرة.</div>
+      </div>
+      <div class="char-card" style="--accent:var(--blue)">
+        <div class="char-num" style="background:var(--blue)">٤</div>
+        <div class="char-title">البيئة الثرية بالحوافز</div>
+        <div class="char-text">إن ثراء البيئة بالحوافز والمثيرات الحسية تسهم في زيادة كثافة الأغصان لخلايا الدماغ وتزيد من شبكات الاتصال بينها وبالتالي تزداد كفاءة الدماغ وقدرته على التعلم والنشاط.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-icon">💪</span>
+    <h2>٢. النمو الجسمي الفسيولوجي</h2>
+  </div>
+
+  <div class="full-card">
+    <div class="highlight-box orange">
+      <strong>📏 المواصفات الجسدية عند سن الخامسة:</strong>
+      <ul style="margin-top:0.5rem;margin-right:1rem">
+        <li>متوسط طول الولد: <strong>١٠٨ سم</strong></li>
+        <li>متوسط طول البنت: <strong>١٠٧ سم</strong></li>
+        <li>في بداية المرحلة المبكرة: وزن الطفل <strong>١٠ كيلو جرام</strong> تقريباً للجنسين</li>
+        <li>في نهاية المرحلة: الولد <strong>٨١ كيلو</strong> والبنت <strong>١٧.٥ كيلو</strong></li>
+      </ul>
+    </div>
+    <p style="margin-top:0.8rem">يُعدّ الجهاز العصبي أكثر أجهزة الجسم استمراراً في النمو في هذه المرحلة. وهذا الجزء من المخ يتألف من عدد كبير من الخلايا والألياف العصبية ويرتبط بالسلوك الإداري والنشاط العقلي. ويفسر لنا هذا الجزء من المخ في هذه المرحلة السرعة والسهولة التي يكتسب بها الطفل المعلومات والمشاركة في أنشطة التفكير وحل المشكلة.</p>
+  </div>
+
+  <div class="section-header">
+    <span class="section-icon">😊</span>
+    <h2>٣. النمو الوجداني</h2>
+  </div>
+
+  <div class="full-card">
+    <div class="highlight-box pink">
+      <strong>⚠️ مرحلة عدم التوازن:</strong> تتميز مرحلة الطفولة (رياض الأطفال) بأنها مرحلة عدم توازن حيث يكون الطفل سهل الاستثارة. ويصدق هذا الوصف على الفترة من ٢.٥-٣.٥ سنة ومن ٥.٥-٦.٥ سنة، وترجع حدة الانفعالات جزئياً إلى التعب المستمر للطفل، ورفض النوم والراحة، وتناول مقدار أقل مما يحتاجه من الطعام.
+    </div>
+    <div class="highlight-box yellow" style="margin-top:0.8rem">
+      <strong>🧬 الذكاء الوجداني (<span class="scientist-name">Daniel Goldman</span>):</strong> يُعرّف الذكاء الوجداني بأنه القدرة على فهم الانفعالات ومعرفتها والتمييز بينها، والقدرة على ضبطها والتعامل معها بإيجابية. يشمل مهارات:
+      <ul style="margin-top:0.5rem;margin-right:1rem">
+        <li>الاهتمام بتمييز الانفعالات وتسميتها</li>
+        <li>التحكم بردود الفعل العفوية</li>
+        <li>التعامل مع الضغوط الحياتية</li>
+        <li>تفهم انفعالات الآخرين بوجهة نظرهم</li>
+        <li>تفهم معايير السلوك المقبول وغير المقبول</li>
+        <li>تطوير نظرة إيجابية واقعية تجاه الذات</li>
+      </ul>
+    </div>
+    <div class="highlight-box teal" style="margin-top:0.8rem">
+      <strong>💡 مهم:</strong> الوجدان والتفكير متداخلان تداخلاً وثيقاً — حتى يتمكن المتعلم من اكتساب معلومة أو خبرة لا بد له من وجود الظروف الأمنة البعيدة عن التهديد والقلق. وعندما تتلازم الخبرة بانفعال إيجابي (فرح-إنجاز مثلاً) يزداد إتقان المعلومة وتخزينها واستدعاءها.
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-icon">👀</span>
+    <h2>٤. النمو الحسي الحركي</h2>
+  </div>
+
+  <div class="full-card">
+    <p>الطفل في بداية هذه المرحلة يميل إلى الاستجابة للمثير ككل لا إلى أجزائه المفصلة، كما ينمو لديه الإدراك المكاني. ولو أن الأطفال في بداية هذه المرحلة حتى نهايتها تقريباً يجدون صعوبة بالغة في الكشف عن الفرق بين الشكل والصورة في المرآة. ويصدق مبدأ إدراك الكل قبل الأجزاء على الإدراك السمعي أيضاً.</p>
+  </div>
+
+  <div class="section-header">
+    <span class="section-icon">🏃</span>
+    <h2>٥. النمو الحركي</h2>
+  </div>
+
+  <div class="full-card">
+    <p>يتعلم كل من الجنسين مهارات مشتركة قسّمتها "هيرولوك" إلى فئتين: المهارات اليدوية ومهارات استخدام الساقين. يمكن لطفل الروضة أن يستخدم المقص والتشكيل بالصلصال واستخدام أدوات الخياطة، ويمكنه استخدام أقلام الرصاص وأقلام التلوين والألوان المائية.</p>
+    <div class="highlight-box blue" style="margin-top:0.8rem">
+      <strong>🏅 في نهاية المرحلة يظهر:</strong> قدرة الطفل على استخدام عضلاته الكبير في القفز والجري والتسلق، وقدرته على الوثب العريض بثبات، وقدرته على قذف الكرة ومسكها بسهولة كما يستطيع الاحتفاظ بتوازن جسمه عند السير على الخط المستقيم.
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-icon">🗣️</span>
+    <h2>٦. النمو اللغوي</h2>
+  </div>
+
+  <div class="full-card">
+    <p>اللغة هي من أهم أدوات الطفل لممارسة التفكير والتدريب على مهارات التفكير المختلفة. وتفكير الطفل في هذه المرحلة هو من نوع التفكير الحدسي أي أنه تفكيراً مباشراً لا يتضمن عمليات تحليل أو تفسير إلا أنه ضروري للتنمية الفعلية بصفة عامة.</p>
+    <div class="highlight-box green" style="margin-top:0.8rem">
+      <strong>📈 تطور الحصيلة اللغوية:</strong>
+      <ul style="margin-top:0.5rem;margin-right:1rem">
+        <li>النمو اللغوي يزداد تحسناً بإنتاج الجمل الاستفهامية وفهمها والإجابة عليها إذا استخدمها الكبار معه</li>
+        <li>يجيب على أسئلة (متى وكيف ولماذا وماذا وأين) — وتتحسن قدرة الطفل على الإجابة الصحيحة على السؤال طوال الفترة من سن (٣-٥) سنوات</li>
+        <li>حين يصل الطفل إلى سن المدرسة تكون لديه ثروة من المحصول اللفظي</li>
+        <li>البنات يتفوقن على الذكور تفوقاً بسيطاً في مهارات التعبير وفي معظم جوانب النمو اللغوي</li>
+      </ul>
+    </div>
+    <div class="highlight-box purple" style="margin-top:0.8rem">
+      <strong>🔬 فيجو تسكي (<span class="scientist-name">Vygotsky</span>):</strong> يؤكد على ضرورة فهم طبيعة وتطور الوظائف العقلية ونعمل على تنميتها لدى الطفل. فإنه من الضروري لنا دراسة طرق تواصل الطفل مع الآخرين، وطرق مشاركته لهم سواء كانت هذه المشاركة كانت التواصل في حجرة الدراسة أو المنزل أو أي موقف من مواقف الحياة. كما يشير إلى مفهوم <strong>Zone of Proximal Development</strong>.
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-icon">👥</span>
+    <h2>٧. النمو الاجتماعي</h2>
+  </div>
+
+  <div class="full-card">
+    <div class="highlight-box orange">
+      <p>إن الأطفال الذين تتم تنشئتهم تنشئة سليمة يحققون تكيفاً اجتماعياً خارجياً أفضل من غيرهم، كما أن طبيعة علاقات الطفل مع إخوانه تؤثر على تكيفه الاجتماعي الخارجي. والطفل الذي يظل معتمداً على الوالدين تتأثر علاقاته بأقرانه وتجعله غير مرغوب فيه، مما يدعوهم إلى رفضه كرفيق للعب.
+    </div>
+    <div class="highlight-box teal" style="margin-top:0.8rem">
+      <strong>🔑 فترة (٣-٦) سنوات هي العمر الحرج:</strong> في عملية التطبيع الاجتماعي للطفل. ويتوقف إلى حد كبير كيف وكم السلوك الاجتماعي الذي ينمو في هذه الفترة على الظروف البيئية التي يتعرض لها الطفل وعلاقته بها، ويتضمن ذلك سلوك القيادة والسيطرة والاعتماد على النفس والمسايرة وغيرها.
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB 5: TRUE/FALSE ===================== -->
+<div id="tab-tf" class="tab-content">
+  <div class="quiz-intro">
+    <span class="big-emoji">😎</span>
+    <h3>تحدي صح أم خطأ؟</h3>
+    <p>٢٥ سؤالاً تفاعلياً — اختر إجابتك ثم اكشف التفسير!</p>
+  </div>
+
+  <div id="tf-questions"></div>
+</div>
+
+<!-- ===================== TAB 6: MCQ ===================== -->
+<div id="tab-mcq" class="tab-content">
+  <div class="quiz-intro">
+    <span class="big-emoji">🎯</span>
+    <h3>أسئلة الاختيار من متعدد</h3>
+    <p>٢٥ سؤالاً اختارياً ملوناً — اضغط على الإجابة الصحيحة!</p>
+  </div>
+
+  <div id="mcq-questions"></div>
+</div>
+
+<!-- ===================== TAB 7: ESSAY ===================== -->
+<div id="tab-essay" class="tab-content">
+  <div class="quiz-intro">
+    <span class="big-emoji">📝</span>
+    <h3>الأسئلة المقالية</h3>
+    <p>١٠ بطاقات قلب تفاعلية — اقلب البطاقة لترى الإجابة النموذجية!</p>
+  </div>
+
+  <div class="flip-grid" id="essay-questions"></div>
+</div>
+
+</div><!-- /container -->
+
+<!-- Score Bar -->
+<div class="score-bar">
+  <div class="score-display">
+    <div class="score-item"><span class="score-emoji">✅</span><span class="score-num" id="scoreCorrect">0</span> صح</div>
+    <div class="score-item"><span class="score-emoji">❌</span><span class="score-num" id="scoreWrong">0</span> خطأ</div>
+    <div class="score-item"><span class="score-emoji">🎯</span><span class="score-num" id="scoreTotal">0</span> / 50</div>
+  </div>
+  <button class="reset-btn" onclick="resetScore()">🔄 إعادة ضبط</button>
+</div>
+
+<!-- Celebration -->
+<div class="overlay" id="overlay" onclick="closeCelebration()"></div>
+<div class="celebration" id="celebration">
+  <span class="big" id="celebEmoji">🎉</span>
+  <h3 id="celebTitle">أحسنت!</h3>
+  <p id="celebMsg">إجابة ممتازة!</p>
+  <button class="celebration-close" onclick="closeCelebration()">رائع! 🌟</button>
+</div>
+
+<script>
+// ===== DATA =====
+let scoreCorrect = 0, scoreWrong = 0;
+
+const tfQuestions = [
+  {q:"التنشئة الاجتماعية عملية تنتهي بانتهاء مرحلة الطفولة فقط", ans:false, exp:"التنشئة عملية مستمرة تبدأ من الطفولة وتستمر حتى الشيخوخة، ففي كل مرحلة ينتمي الفرد إلى جماعات جديدة يكتسب منها أنماطاً جديدة من السلوك."},
+  {q:"الأسرة هي المؤسسة الأكثر تأثيراً في عملية التنشئة الاجتماعية", ans:true, exp:"الأسرة (أب وأم وأطفال) تُعدّ أهم مؤسسات التنشئة الاجتماعية على الإطلاق لأنها تسبق جميع المؤسسات الأخرى."},
+  {q:"نظرية التحليل النفسي تعتبر التنشئة الاجتماعية عملية قائمة على التنافس", ans:false, exp:"نظرية التحليل النفسي ترى أن التنشئة عملية قائمة على التفاعل وليس التنافس."},
+  {q:"الطفولة الممتدة من الميلاد حتى سن ٨ سنوات تشكل ٨٠٪ من النمو العقلي العام للفرد", ans:true, exp:"هذه النتيجة توصّل إليها العالم بلوم (Bloom) في دراسته الشهيرة التي أكدت أهمية سنوات الطفولة الأولى."},
+  {q:"الأنا الأعلى (Super-Ego) في نظرية فرويد تُمثل الغرائز والمحتوى اللاشعوري", ans:false, exp:"الهو (Id) هو مصدر الغرائز. أما الأنا الأعلى فتمثل الضمير والمراقب للسلوك وفق قيم المجتمع."},
+  {q:"التنشئة الاجتماعية تساعد على المحافظة على قيم وتقاليد المجتمع", ans:true, exp:"من أهم وظائف التنشئة الاجتماعية أنها تساعد على نقل الموروث الثقافي والقيم والتقاليد من جيل إلى آخر."},
+  {q:"يرى سكينر (Skinner) أن الطفل يتعلم السلوك عن طريق تقليد النماذج المحيطة به", ans:false, exp:"هذا رأي باندورا ووالتر وبارك (Bandura Walter, Park). أما سكينر فيفسر السلوك وفق قوانين التدعيم والثواب والعقاب."},
+  {q:"النمو الوجداني لطفل ما قبل المدرسة يتميز بالاتزان العاطفي", ans:false, exp:"تتميز هذه المرحلة بأنها مرحلة عدم توازن، حيث يكون الطفل سهل الاستثارة وتشتد انفعالاته بصورة واضحة."},
+  {q:"يمكن وصف الطفل في مرحلة ما قبل العمليات بأنه يدرك الكل قبل الأجزاء", ans:true, exp:"في هذه المرحلة يميل الطفل إلى الاستجابة للمثير ككل لا إلى أجزائه المفصلة، وهذا ما يُعرف بمبدأ إدراك الكل قبل الأجزاء."},
+  {q:"البنات يتفوقن على الذكور في مهارات التعبير اللغوي في مرحلة الطفولة المبكرة", ans:true, exp:"تُشير الدراسات إلى أن الإناث يتفوقن على الذكور تفوقاً بسيطاً في مهارات التعبير وفي معظم جوانب النمو اللغوي في هذه المرحلة."},
+  {q:"المكانة الاجتماعية (Social Status) تعني الدور الذي يؤديه الفرد في المجتمع", ans:false, exp:"المكانة الاجتماعية تعني وضع الفرد في البناء الاجتماعي، أما الدور الاجتماعي (Social Role) فهو السلوك المتوقع المرتبط بهذه المكانة."},
+  {q:"قاعدة (Use It Or Lose It) تعني أن خلايا الدماغ غير المستخدمة تموت", ans:true, exp:"أكدت أبحاث الدماغ أن أي خلية من خلايا الدماغ إذا لم تتوفر لها فرص العمل والاستعمال فإنها تموت، وإنما يحل محلها أغصان (Dendrites) لخلايا أخرى مجاورة."},
+  {q:"وفقاً لتعريف سعد جلال، التنشئة هي تشكيل الفرد عن طريق ثقافته ليتمكن من الحياة فيها", ans:true, exp:"هذا هو تعريف العالم سعد جلال بالضبط لمفهوم التنشئة الاجتماعية."},
+  {q:"نظرية الدور الاجتماعي تتجاهل مفهوم التعلق العاطفي (Attachment) في التنشئة", ans:false, exp:"بالعكس، تعتبر نظرية الدور الاجتماعي أن التعلق العاطفي أو رابطة التعلق مفهوم ثالث وأساسي، لأن الطفل بحاجة لهذا الارتباط ليتفاعل بنجاح مع الآخرين."},
+  {q:"تفكير طفل مرحلة ما قبل المدرسة تفكير تحليلي عميق", ans:false, exp:"تفكير الطفل في هذه المرحلة هو من نوع التفكير الحدسي أي تفكير مباشر لا يتضمن عمليات تحليل أو تفسير."},
+  {q:"الذكاء الوجداني يشمل القدرة على ضبط الانفعالات والتعامل معها بإيجابية", ans:true, exp:"عرّف دانيال جولدمان الذكاء الوجداني بأنه القدرة على فهم الانفعالات ومعرفتها والتمييز بينها والقدرة على ضبطها والتعامل معها بإيجابية."},
+  {q:"وفقاً لبياجيه، مرحلة العمليات المحسوبة تبدأ منذ الولادة", ans:false, exp:"مرحلة العمليات المحسوبة عند بياجيه تبدأ من السابعة وحتى ١١ أو ١٢ سنة. أما مرحلة البداية (من الولادة) فهي المرحلة الحسحركية."},
+  {q:"بيئة الطفل الغنية بالحوافز والمثيرات الحسية تزيد من كفاءة الدماغ", ans:true, exp:"أكدت أبحاث الدماغ أن ثراء البيئة بالحوافز والمثيرات الحسية يسهم في زيادة كثافة الأغصان لخلايا الدماغ وتزيد من شبكات الاتصال بينها وبالتالي تزداد كفاءة الدماغ."},
+  {q:"التنشئة الاجتماعية عملية ثابتة لا تتغير من جيل لآخر", ans:false, exp:"التنشئة عملية نامية تتأثر بالبيئة ومتطلبات العصر وتختلف من جيل لآخر. فتربية البنت قديماً وحديثاً مثال واضح على ذلك."},
+  {q:"يؤكد فيجو تسكي (Vygotsky) على أهمية التواصل الاجتماعي في تطوير الوظائف العقلية", ans:true, exp:"يؤكد فيجو تسكي على ضرورة دراسة طرق تواصل الطفل مع الآخرين وطرق مشاركته لهم لفهم تطور الوظائف العقلية، ومن هنا جاء مفهوم منطقة النمو الممكن (Zone of Proximal Development)."},
+  {q:"نموذج الانقياد الطوعي (Conformity) يعتبر الفرد مستسلماً وسلبياً في عملية التنشئة", ans:false, exp:"نموذج الاستدخال (Internalization) هو الذي يعتبر الفرد مستسلماً وسلبياً. أما نموذج الانقياد الطوعي فيعتبر الفرد فعالاً ومشغولاً ببناء الواقع المحيط به."},
+  {q:"وسائل الإعلام تأتي في المرتبة الأولى بين مؤسسات التنشئة الاجتماعية", ans:false, exp:"وسائل الإعلام تأتي في المرتبة الأخيرة. الترتيب الصحيح: ١-الأسرة، ٢-جماعة اللعب، ٣-المؤسسات التعليمية، ٤-وسائل الإعلام."},
+  {q:"متوسط وزن الطفل في بداية مرحلة الطفولة المبكرة حوالي ١٠ كيلوجرام للجنسين", ans:true, exp:"في بداية مرحلة الطفولة المبكرة يكون الوزن ١٠ كيلو جرام تقريباً للجنسين، وفي نهاية المرحلة يكون متوسط وزن الولد ١٨ كيلو ومتوسط وزن البنت ١٧.٥ كيلو."},
+  {q:"الطفل في سن الرابعة يبدأ في الحديث مع نفسه استخداماً للكلام الداخلي الذاتي", ans:true, exp:"يشير فيجو تسكي إلى أن الطفل مع سن الرابعة تقريباً يبدأ في الحديث عن نفسه والتفكير في نفسه، مستخدماً هذا الكلام الذاتي للإثارة الذاتية والتفكير مع نفسه."},
+  {q:"فترة (٣-٦) سنوات هي فترة هادئة وبسيطة في التطبيع الاجتماعي للطفل", ans:false, exp:"تُعدّ فترة (٣-٦) سنوات هي العمر الحرج في عملية التطبيع الاجتماعي للطفل حيث تبدأ الاتجاهات الاجتماعية الأساسية وأنماط السلوك الاجتماعي في التشكل."}
+];
+
+const mcqQuestions = [
+  {q:"من أبرز مؤسسات التنشئة الاجتماعية وفق ترتيب تأثيرها؟", opts:["وسائل الإعلام - المدرسة - الأسرة - جماعة اللعب","الأسرة - جماعة اللعب - المؤسسات التعليمية - وسائل الإعلام","المدرسة - الأسرة - الأصدقاء - التلفزيون","جماعة اللعب - الأسرة - المدرسة - الإعلام"], correct:1, exp:"الأسرة تأتي أولاً ثم جماعة اللعب ثم المؤسسات التعليمية (الروضة) ثم وسائل الإعلام المختلفة."},
+  {q:"ما المفهوم الذي يصف وضع الفرد في البناء الاجتماعي مع ما يرتبط به من حقوق وواجبات؟", opts:["الدور الاجتماعي","المكانة الاجتماعية","التعلق العاطفي","الهوية الاجتماعية"], correct:1, exp:"المكانة الاجتماعية (Social Status) هي وضع الفرد في البناء الاجتماعي وترتيب به واجبات والتزامات تقابلها حقوق وامتيازات."},
+  {q:"من العالم الذي قسّم مراحل النمو المعرفي إلى أربع مراحل رئيسية؟", opts:["فرويد","فيجو تسكي","بياجيه","بلوم"], correct:2, exp:"العالم بياجيه هو من قسّم مراحل النمو إلى: الحسحركية، وما قبل العمليات، والعمليات المحسوبة، والعمليات الشكلية."},
+  {q:"ماذا يعني مفهوم (Use It Or Lose It) في أبحاث الدماغ؟", opts:["يجب استخدام اليدين في التعلم","خلايا الدماغ غير المستخدمة تموت","يجب تنويع مصادر التعلم","التعلم يجب أن يكون ممتعاً"], correct:1, exp:"هذا المبدأ يعني أن أي خلية من خلايا الدماغ إذا لم تتوفر لها فرص العمل والاستعمال فإنها تموت، وإنما يحل محلها فروع لخلايا أخرى مجاورة."},
+  {q:"وفقاً لنظرية فرويد، ما الذي يمثله الهو (Id)؟", opts:["الضمير والرقيب الأخلاقي","مصدر الغرائز والمحتوى اللاشعوري","الوعي والإدراك","السلوك الظاهر"], correct:1, exp:"الهو (Id) يمثل مصدر الغرائز والمحتوى اللاشعوري، ويسعى دائماً لتحقيق مبدأ اللذة."},
+  {q:"ما النسبة التي تشكلها سنوات الطفولة الأولى (حتى ٨ سنوات) من النمو العقلي العام؟", opts:["٥٠٪","٦٠٪","٧٠٪","٨٠٪"], correct:3, exp:"أثبتت دراسة بلوم (Bloom) أن الطفولة الممتدة من الميلاد حتى سن ٨ سنوات تشكل ٨٠٪ من مستوى النمو العقلي العام للفرد."},
+  {q:"أي نموذج يعتبر الفرد مستسلماً وسلبياً في عملية التنشئة؟", opts:["نموذج الانقياد الطوعي","نموذج الاستدخال","نموذج التفاعل","نموذج التقليد"], correct:1, exp:"النموذج الأول (Internalization) يصوّر التنشئة الاجتماعية على أنها جهاز استدخال لمعايير وقيم المجتمع، والفرد يبدو مستسلماً وسلبياً."},
+  {q:"ما الفترة العمرية التي وصفها الكتاب بأنها 'العمر الحرج' في التطبيع الاجتماعي؟", opts:["من سنة إلى ثلاث سنوات","من ثلاث إلى ست سنوات","من ست إلى تسع سنوات","من تسع إلى اثنتي عشرة سنة"], correct:1, exp:"فترة (٣-٦) سنوات هي العمر الحرج في عملية التطبيع الاجتماعي للطفل، حيث تبدأ الاتجاهات الاجتماعية الأساسية في التشكل."},
+  {q:"من العالم الذي عرّف الذكاء الوجداني في كتابه (Emotional Intelligence)؟", opts:["بياجيه","سكينر","دانيال جولدمان","فيجو تسكي"], correct:2, exp:"دانيال جولدمان (Daniel Goldman) هو من عرّف الذكاء الوجداني بأنه القدرة على فهم الانفعالات ومعرفتها والتمييز بينها والقدرة على ضبطها والتعامل معها بإيجابية."},
+  {q:"في أي سن يبدأ الطفل في الحديث مع نفسه (الكلام الداخلي) وفقاً لفيجو تسكي؟", opts:["سن السنتين","سن الثالثة","سن الرابعة","سن الخامسة"], correct:2, exp:"يشير فيجو تسكي إلى أن الطفل مع سن الرابعة تقريباً يبدأ في الحديث عن نفسه والتفكير في نفسه."},
+  {q:"أي عناصر تشكل الثلاثة المنظمات لشخصية الفرد في نظرية فرويد؟", opts:["الجسد والعقل والروح","الهو والأنا والأنا الأعلى","العقل والضمير والغرائز","الوعي واللاوعي والضمير"], correct:1, exp:"وفق نظرية التحليل النفسي، يتكون داخل الفرد من ثلاثة منظمات: الهو (Id) والأنا (Ego) والأنا الأعلى (Super-Ego)."},
+  {q:"ما الذي يُعنى به مفهوم 'نوافذ الفرص' (Windows Opportunities) في أبحاث الدماغ؟", opts:["التعلم عبر الإنترنت","فترات حساسة في النمو لتعليم مهارات بعينها","توفير نوافذ في الفصول الدراسية","الفرص التعليمية المتاحة"], correct:1, exp:"يشير مفهوم نوافذ الفرص (Windows Opportunities) إلى أن هناك فترات حساسة في النمو لتعليم مهارات معينة لا بد من استغلالها والإفادة منها، وأهمها الطفولة المبكرة حتى سن ٨ سنوات."},
+  {q:"ما تعريف سعد جلال للتنشئة الاجتماعية؟", opts:["تعليم الطفل قواعد السلوك الاجتماعي","تشكيل الفرد عن طريق ثقافته حتى يتمكن من الحياة فيها","إكساب الطفل المهارات الأكاديمية","تحويل الطفل من كائن بيولوجي إلى اجتماعي"], correct:1, exp:"عرّف سعد جلال التنشئة الاجتماعية بأنها: تشكيل الفرد عن طريق ثقافته حتى يتمكن من الحياة في هذه الثقافة."},
+  {q:"ما المرحلة الثانية في تصنيف بياجيه التي تُعنينا في هذا الفصل؟", opts:["المرحلة الحسحركية","مرحلة ما قبل العمليات","مرحلة العمليات المحسوبة","مرحلة العمليات الشكلية"], correct:1, exp:"مرحلة ما قبل العمليات هي الأهم في سياق هذا الفصل، وتمتد من سن ٢-٧ سنوات، وتنقسم إلى مرحلتين من ٢-٤ ثم من ٤-٧ سنوات."},
+  {q:"أي التوجهات يرتبط باسم سكينر (Skinner) في نظريات التعلم الاجتماعي؟", opts:["التقليد ومحاكاة النماذج","المثير والاستجابة والدوافع","الثواب والعقاب والتدعيم","التحليل النفسي والهوية"], correct:2, exp:"سكينر يُفسر السلوك الاجتماعي في ضوء قوانين التدعيم وأسلوب الثواب والعقاب، حيث يميل الطفل لتكرار السلوك المثاب ولا يكرر غير المثاب."},
+  {q:"ما متوسط طول الولد عند نهاية العام الخامس؟", opts:["٩٨ سم","١٠٣ سم","١٠٨ سم","١١٣ سم"], correct:2, exp:"متوسط طول الولد عند نهاية العام الخامس هو ١٠٨ سم، بينما متوسط طول البنت ١٠٧ سم."},
+  {q:"ما الذي تُصنّف إليه مهارات الطفل الحركية وفق 'هيرولوك'؟", opts:["مهارات السمع ومهارات البصر","مهارات يدوية ومهارات استخدام الساقين","مهارات جسمية ومهارات ذهنية","مهارات فردية ومهارات جماعية"], correct:1, exp:"قسّمت هيرولوك مهارات كل من الجنسين المشتركة إلى فئتين: المهارات اليدوية ومهارات استخدام الساقين."},
+  {q:"ما الخاصية التي تعني أن التنشئة الاجتماعية تقوم على الأخذ والعطاء والتأثير المتبادل؟", opts:["إنها عملية تعلم","إنها عملية تربوية","إنها عملية ديناميكية","إنها عملية مستمرة"], correct:2, exp:"الخاصية الديناميكية هي التي تعني أن الفرد أثناء التنشئة يتفاعل مع أعضاء الجماعة فيتأثر بهم ويؤثر فيهم، أي أنه يأخذ ويعطي."},
+  {q:"ما الذي يُقصد بالانفعالات الشديدة في مرحلة رياض الأطفال؟", opts:["الانفعالات الإيجابية فقط كالفرح","شدة المزاج وحدة المخاوف وقوة الغيرة","الانفعالات الناتجة عن التفكير","الانفعالات الاجتماعية فقط"], correct:1, exp:"تتميز مرحلة رياض الأطفال بعلامات شدة الانفعالات خاصةً في صورة حدة المزاج وشدة المخاوف وقوة الغيرة."},
+  {q:"ما أبرز ما يميز الأنا (Ego) في نظرية التحليل النفسي؟", opts:["أنها تسعى لتحقيق مبدأ اللذة دائماً","أنها تظهر عندما يتعلم الفرد تحقيق رغباته في نطاق ما يفرضه المجتمع","أنها تمثل الضمير والمراقب الأخلاقي","أنها مصدر الغرائز والمحتوى اللاشعوري"], correct:1, exp:"الأنا (Ego) تظهر عندما يتعلم الفرد كيف يمكن تحقيق رغبات الهو في نطاق الظروف التي يفرضها المجتمع والبيئة بعاداته وتقاليده."},
+  {q:"ما المفهوم الذي أشار إليه فيجو تسكي لوصف الفرق بين الأداء التلقائي والأداء بالمساعدة؟", opts:["المرحلة الحسحركية","نوافذ الفرص","منطقة النمو الممكن (Zone of Proximal Development)","الذكاء الوجداني"], correct:2, exp:"مفهوم منطقة النمو الممكن (Zone of Proximal Development) يُعرّف بأنه الفرق بين أداء الطفل التلقائي وأدائه بمساعدة الوسيط سواء الوالدين أو المعلم أو الرفاق."},
+  {q:"في نظرية الدور الاجتماعي، ما أهمية التعلق العاطفي (Attachment)؟", opts:["أنه مجرد رابطة عاطفية لا علاقة لها بالتنشئة","أنه ضروري لكي يتفاعل الطفل بنجاح مع غيره ويتعلم السلوك المتوقع","أنه يعيق نمو استقلالية الطفل","أنه يؤثر سلباً على التنشئة الاجتماعية"], correct:1, exp:"التعلق العاطفي (Attachment) ضروري لأنه إذا كان الطفل سيتفاعل بنجاح مع غيره فعليه أن يعرف ما هو السلوك المتوقع منه والمصاحب للمكانات الاجتماعية المختلفة."},
+  {q:"من العلماء الذين يتبنون فكرة تقليد النموذج (Model) في التعلم الاجتماعي؟", opts:["مِلر ودولارد","سكينر","باندورا ووالتر وبارك","فرويد"], correct:2, exp:"باندورا ووالتر وبارك (Bandura Walter, Park) يتبنون فكرة تقليد نموذج (Model) باعتباره نمطاً متعلماً للسلوك الاجتماعي."},
+  {q:"ما الخاصية التي تجعل التنشئة تختلف من جيل لآخر؟", opts:["إنها عملية مستمرة","إنها عملية نمو","إنها عملية تربوية","إنها عملية ديناميكية"], correct:1, exp:"خاصية النمو تجعل التنشئة عملية نامية تتأثر بالبيئة وتتكيف مع متطلبات العصر وحاجات التقدم، لذلك تختلف من جيل لآخر."},
+  {q:"ما الذي تُعنيه القاعدة الأساسية في أبحاث الدماغ المتعلقة بالأغصان (Dendrites)؟", opts:["كلما زاد التعلم الكفيء كلما زادت كثافة الأغصان","الأغصان لا تتأثر بالبيئة","الأغصان تتراجع مع التعلم","التعلم لا علاقة له بكثافة الأغصان"], correct:0, exp:"التعلم الكفيء يحدث كلما زادت كثافة الأغصان المرتبطة بالخلايا، وكلما زادت شبكات الاتصال كلما زادت كفاءة الدماغ وقدرته."}
+];
+
+const essayQuestions = [
+  {q:"ما هي أبرز خصائص التنشئة الاجتماعية الخمس؟", a:"١- إنها عملية تعلم اجتماعي (تعلم القيم والعادات والأدوار)\n٢- إنها عملية نمو (تتغير بتغير العصر والبيئة)\n٣- إنها عملية مستمرة (من الطفولة حتى الشيخوخة)\n٤- إنها عملية تربوية (تكسب الفرد القدرات الاجتماعية)\n٥- إنها عملية ديناميكية (قائمة على الأخذ والعطاء والتفاعل)"},
+  {q:"اشرح نظرية التحليل النفسي في تفسير التنشئة الاجتماعية", a:"تقترح نظرية التحليل النفسي أن الشخصية تتكون من: الهو (Id) مصدر الغرائز واللذة، والأنا (Ego) التي تحقق رغبات الهو وفق قيود المجتمع، والأنا الأعلى (Super-Ego / الضمير) التي تمثل المراقب الأخلاقي. ترى أن التنشئة قائمة على التفاعل، وتُعلي من شأن دور الأم في مواقف التغذية، وتُركز على توحد الطفل مع أحد والديه خلال المراحل النفسجنسية."},
+  {q:"قارن بين توجهات نظريات التعلم الاجتماعي المبنية على التدعيم", a:"التوجه الأول (مِلر ودولارد): المثير والاستجابة، الطفل يتعلم عندما يحصل على انتباه والديه.\nالتوجه الثاني (سكينر): الثواب والعقاب، الطفل يكرر السلوك المثاب ويُهمل غير المثاب.\nالتوجه الثالث (باندورا ووالتر): تقليد النماذج، الأطفال يقلدون الأب والأم ويجدون دعماً ذاتياً كلما اقتربوا من النموذج."},
+  {q:"ما المقصود بمفهوم 'نوافذ الفرص' وأهميته في التنشئة الاجتماعية؟", a:"نوافذ الفرص (Windows Opportunities) تشير إلى أن هناك فترات حساسة في النمو لتعليم مهارات معينة لا بد من استغلالها. الطفولة المبكرة وحتى سن ٨ سنوات هي أهم هذه الفترات للتعليم والنمو. إذا فاتت هذه الفرصة أصبح التعلم أصعب. وهذا يؤكد أهمية رعاية الطفل وتنميته في المراحل الأولى من عمره."},
+  {q:"ما أهمية الذكاء الوجداني في تنشئة الطفل وفق دانيال جولدمان؟", a:"الذكاء الوجداني يشمل: تمييز الانفعالات وتسميتها، التحكم بالردود العفوية، التعامل مع الضغوط، تفهم انفعالات الآخرين، معرفة معايير السلوك، وتطوير النظرة الإيجابية للذات. يؤكد دانيال أن تنمية هذه المهارات تُنتج شخصية سوية قادرة على تحمل المسؤولية، التعاون، حل المشكلات، وضبط النفس. الوجدان والتفكير متداخلان — الخبرة الإيجابية تُحسن حفظ المعلومات."},
+  {q:"اشرح مراحل النمو المعرفي عند بياجيه وأهمها لمرحلة ٣-٦ سنوات", a:"قسّم بياجيه النمو إلى ٤ مراحل: ١-الحسحركية (الولادة-سنتين)، ٢-ما قبل العمليات (٢-٧ سنوات)، ٣-العمليات المحسوبة (٧-١٢)، ٤-العمليات الشكلية (١٢+). الأهم لمرحلتنا هي مرحلة ما قبل العمليات (٢-٧ سنوات): يستطيع الطفل تمثيل الأشياء عقلياً، لكن يحتاج توجيهاً لأن تفكيره حدسي غير تحليلي، ويميل لإدراك الكل قبل الأجزاء."},
+  {q:"ما الفرق بين المكانة الاجتماعية والدور الاجتماعي في نظرية الدور؟", a:"المكانة الاجتماعية (Social Status): وضع الفرد في البناء الاجتماعي وترتيب به واجبات والتزامات تقابلها حقوق وامتيازات. الدور الاجتماعي (Social Role): السلوك المتوقع المرتبط بكل مكانة، يتضمن جوانب السلوك المتوقع ومعرفة المشاعر والقيم التي تحددهما الثقافة. مثال: مكانة الطالب تستلزم دور الدراسة والانضباط. يكتسب الطفل هذه الأدوار عبر التفاعل مع الآباء والراشدين."},
+  {q:"كيف تؤثر البيئة على نمو الدماغ في مرحلة الطفولة المبكرة؟", a:"أبحاث الدماغ أثبتت أن: ١-الخلايا غير المستخدمة تموت (Use It or Lose It). ٢-هناك فترات حساسة حتى سن ٨ سنوات (Windows Opportunities). ٣-التعلم الكفيء يزيد كثافة الأغصان (Dendrites). ٤-البيئة الغنية بالحوافز الحسية تزيد شبكات الاتصال بين الخلايا وتعزز كفاءة الدماغ. كما أن الذكاء يتحدد جزئياً أثناء مرحلة التكوين، وبلوم (Bloom) أثبت أن ٨٠٪ من النمو العقلي يتشكل قبل سن ٨."},
+  {q:"ما الأساليب التي يكتسب بها الطفل دوره الاجتماعي؟", a:"يكتسب الطفل دوره الاجتماعي بطريقتين رئيسيتين وفق نظرية الدور: أ-التعلم المباشر: يقوم الوالدان بتعليم الطفل سلوكاً مناسباً لسنه وعمره وجنسيته، كتعليم الذكر الصفات الذكورية والبنت الصفات الأنثوية، وتحديد أدوار جديدة في مراحل معينة. ب-النماذج: يتخذ الطفل من المحيطين نماذج يحتذي بها لفهم الأدوار، كالطبيب والمريض، الأب والابن، المدرس والتلميذ."},
+  {q:"ما أهمية مرحلة الطفولة الباكرة (٣-٦ سنوات) في تشكيل شخصية الفرد؟", a:"تُعدّ مرحلة الطفولة الباكرة فترة تكوينية حاسمة لأن: ١-فيها تُوضع البذور الأولى للشخصية. ٢-يكوّن الطفل مفهوماً محدداً لذاته الجسيمة والنفسية والاجتماعية. ٣-يتشكّل بنك المعلومات القابل للتطوير مستقبلاً. ٤-يتطور النمو اللغوي بسرعة ويمكن استثماره في إكساب الطفل الكلمات والتعبيرات. ٥-تبدأ الاتجاهات الاجتماعية الأساسية وأنماط السلوك الاجتماعي في التشكل. ٦-يكون الدماغ في أوج قابليته للتعلم والنمو (٨٠٪ من النمو العقلي)."}
+];
+
+// ===== RENDER QUESTIONS =====
+function renderTF() {
+  const container = document.getElementById('tf-questions');
+  const colors = ['var(--teal)','var(--orange)','var(--purple)','var(--blue)','var(--pink)','var(--green)'];
+  tfQuestions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'question-card';
+    div.innerHTML = `
+      <div class="q-number" style="background:${colors[i%6]}">${i+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="tf-options">
+        <button class="tf-btn true-btn" onclick="checkTF(this, true, ${i})">😊 صح</button>
+        <button class="tf-btn false-btn" onclick="checkTF(this, false, ${i})">😬 خطأ</button>
+      </div>
+      <div class="answer-cloud" id="tf-ans-${i}">
+        <div class="answer-label">⭐ التفسير</div>
+        <div class="answer-text">${q.exp}</div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderMCQ() {
+  const container = document.getElementById('mcq-questions');
+  const colors = ['var(--teal)','var(--orange)','var(--purple)','var(--blue)','var(--pink)','var(--green)','var(--yellow)'];
+  mcqQuestions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'question-card';
+    const opts = q.opts.map((o, j) => `<button class="mcq-opt" onclick="checkMCQ(this, ${j}, ${i})">${['أ','ب','ج','د'][j]}) ${o}</button>`).join('');
+    div.innerHTML = `
+      <div class="q-number" style="background:${colors[i%7]}">${i+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="mcq-options">${opts}</div>
+      <button class="reveal-btn" onclick="revealMCQ(${i})">🌟 اكشف الإجابة والتفسير</button>
+      <div class="answer-cloud" id="mcq-ans-${i}">
+        <div class="answer-label">✅ الإجابة الصحيحة</div>
+        <div class="answer-text">${q.exp}</div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderEssay() {
+  const container = document.getElementById('essay-questions');
+  const fronts = ['linear-gradient(135deg,#667eea,#764ba2)','linear-gradient(135deg,#f093fb,#f5576c)','linear-gradient(135deg,#4facfe,#00f2fe)','linear-gradient(135deg,#43e97b,#38f9d7)','linear-gradient(135deg,#fa709a,#fee140)','linear-gradient(135deg,#30cfd0,#667eea)','linear-gradient(135deg,#a18cd1,#fbc2eb)','linear-gradient(135deg,#fda085,#f6d365)','linear-gradient(135deg,#89f7fe,#66a6ff)','linear-gradient(135deg,#fddb92,#d1fdff)'];
+  essayQuestions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'flip-card';
+    div.onclick = () => div.classList.toggle('flipped');
+    div.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-front" style="background:${fronts[i]}">
+          <h4>📝 سؤال ${i+1}</h4>
+          <p>${q.q}</p>
+          <p class="flip-hint">اضغط لرؤية الإجابة 👆</p>
+        </div>
+        <div class="flip-back">
+          <p style="font-size:0.82rem;white-space:pre-line;text-align:right">${q.a}</p>
+          <p class="flip-hint">اضغط للعودة 👆</p>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ===== ANSWER LOGIC =====
+function checkTF(btn, userAns, idx) {
+  const q = tfQuestions[idx];
+  const parent = btn.closest('.question-card');
+  const buttons = parent.querySelectorAll('.tf-btn');
+  buttons.forEach(b => b.disabled = true);
+  
+  const cloud = document.getElementById(`tf-ans-${idx}`);
+  cloud.classList.add('visible');
+  
+  if (userAns === q.ans) {
+    btn.classList.add('selected-correct');
+    scoreCorrect++;
+    showCelebration('🎉', 'إجابة صحيحة!', 'أحسنت، واصل التقدم!');
+  } else {
+    btn.classList.add('selected-wrong');
+    const correct = parent.querySelector(q.ans ? '.true-btn' : '.false-btn');
+    correct.style.background = '#2e7d32';
+    correct.style.color = 'white';
+    scoreWrong++;
+  }
+  updateScore();
+}
+
+function checkMCQ(btn, chosen, idx) {
+  const q = mcqQuestions[idx];
+  const parent = btn.closest('.question-card');
+  const opts = parent.querySelectorAll('.mcq-opt');
+  opts.forEach(o => o.disabled = true);
+  
+  if (chosen === q.correct) {
+    btn.classList.add('correct');
+    scoreCorrect++;
+    showCelebration('🎯', 'ممتاز!', 'إجابة صحيحة — استمر!');
+  } else {
+    btn.classList.add('wrong');
+    opts[q.correct].classList.add('reveal');
+    scoreWrong++;
+  }
+  updateScore();
+  document.getElementById(`mcq-ans-${idx}`).classList.add('visible');
+}
+
+function revealMCQ(idx) {
+  const q = mcqQuestions[idx];
+  const container = document.getElementById('mcq-questions');
+  const cards = container.querySelectorAll('.question-card');
+  const parent = cards[idx];
+  const opts = parent.querySelectorAll('.mcq-opt');
+  opts[q.correct].classList.add('reveal');
+  opts.forEach(o => o.disabled = true);
+  document.getElementById(`mcq-ans-${idx}`).classList.add('visible');
+}
+
+// ===== SCORE =====
+function updateScore() {
+  document.getElementById('scoreCorrect').textContent = scoreCorrect;
+  document.getElementById('scoreWrong').textContent = scoreWrong;
+  document.getElementById('scoreTotal').textContent = scoreCorrect + scoreWrong;
+}
+
+function resetScore() {
+  scoreCorrect = 0; scoreWrong = 0;
+  updateScore();
+  document.querySelectorAll('.tf-btn').forEach(b => { b.disabled = false; b.className = b.className.replace(/selected-correct|selected-wrong/g,'').trim(); b.style.background=''; b.style.color=''; });
+  document.querySelectorAll('.mcq-opt').forEach(b => { b.disabled = false; b.classList.remove('correct','wrong','reveal'); });
+  document.querySelectorAll('.answer-cloud').forEach(c => c.classList.remove('visible'));
+}
+
+// ===== CELEBRATION =====
+function showCelebration(emoji, title, msg) {
+  document.getElementById('celebEmoji').textContent = emoji;
+  document.getElementById('celebTitle').textContent = title;
+  document.getElementById('celebMsg').textContent = msg;
+  document.getElementById('celebration').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+  setTimeout(closeCelebration, 2000);
+}
+function closeCelebration() {
+  document.getElementById('celebration').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ===== TAB SWITCHING =====
+const tabColors = {'tab-def':'var(--teal)','tab-char':'var(--orange)','tab-theories':'var(--purple)','tab-dev':'var(--blue)','tab-tf':'var(--green)','tab-mcq':'var(--pink)','tab-essay':'var(--yellow)'};
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => { t.classList.remove('active'); t.style.background=''; t.style.color=''; });
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  btn.style.background = tabColors[id] || 'var(--teal)';
+  btn.style.color = 'white';
+  window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+// ===== INIT =====
+renderTF();
+renderMCQ();
+renderEssay();
+</script>
+</body>
+</html>
